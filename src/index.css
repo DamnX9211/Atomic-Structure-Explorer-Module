@@ -2,41 +2,82 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Educational Atomic Structure Design System - Space Theme */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Space Background Theme */
+    --background: 222 84% 4.9%;
+    --foreground: 210 40% 98%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* Card System */
+    --card: 222 84% 7%;
+    --card-foreground: 210 40% 95%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 222 84% 6%;
+    --popover-foreground: 210 40% 98%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Atomic Particles */
+    --electron: 200 100% 70%;
+    --electron-glow: 200 100% 80%;
+    --proton: 350 90% 65%;
+    --proton-glow: 350 90% 75%;
+    --neutron: 40 10% 60%;
+    --neutron-glow: 40 15% 70%;
+    
+    /* Nucleus */
+    --nucleus: 340 80% 60%;
+    --nucleus-glow: 340 90% 70%;
+    
+    /* Orbital Paths */
+    --orbital: 220 50% 40%;
+    --orbital-active: 200 80% 60%;
+    
+    /* Interactive Elements */
+    --primary: 200 90% 70%;
+    --primary-foreground: 222 84% 4.9%;
+    --primary-glow: 200 100% 80%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 222 47% 15%;
+    --secondary-foreground: 210 40% 90%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 222 47% 12%;
+    --muted-foreground: 215 20% 65%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 280 70% 65%;
+    --accent-foreground: 210 40% 98%;
+    --accent-glow: 280 80% 75%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 222 47% 15%;
+    --input: 222 47% 12%;
+    --ring: 200 90% 70%;
 
-    --radius: 0.5rem;
+    /* Educational UI */
+    --info-panel: 222 47% 8%;
+    --info-border: 200 50% 50%;
+    --highlight: 280 70% 65%;
+    
+    /* Gradients */
+    --gradient-space: linear-gradient(135deg, hsl(222 84% 4.9%), hsl(260 84% 8%));
+    --gradient-electron: radial-gradient(circle, hsl(var(--electron-glow)), hsl(var(--electron)));
+    --gradient-proton: radial-gradient(circle, hsl(var(--proton-glow)), hsl(var(--proton)));
+    --gradient-neutron: radial-gradient(circle, hsl(var(--neutron-glow)), hsl(var(--neutron)));
+    --gradient-nucleus: radial-gradient(circle, hsl(var(--nucleus-glow)), hsl(var(--nucleus)));
+    
+    /* Shadows & Glows */
+    --glow-electron: 0 0 20px hsl(var(--electron) / 0.6), 0 0 40px hsl(var(--electron) / 0.4);
+    --glow-proton: 0 0 20px hsl(var(--proton) / 0.6), 0 0 40px hsl(var(--proton) / 0.4);
+    --glow-neutron: 0 0 15px hsl(var(--neutron) / 0.4);
+    --glow-primary: 0 0 25px hsl(var(--primary) / 0.5);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-glow: box-shadow 0.3s ease, background 0.3s ease;
+
+    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -94,6 +135,7 @@ All colors MUST be HSL.
   }
 }
 
+
 @layer base {
   * {
     @apply border-border;
@@ -101,5 +143,77 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    background: var(--gradient-space);
+  }
+}
+
+/* Custom Atomic Structure Styles */
+@layer components {
+  .atom-container {
+    @apply relative flex items-center justify-center;
+    perspective: 1000px;
+  }
+  
+  .orbital-path {
+    @apply absolute border border-orbital rounded-full;
+    border-style: dashed;
+    border-width: 1px;
+    opacity: 0.3;
+    transition: var(--transition-smooth);
+  }
+  
+  .orbital-path.active {
+    @apply border-orbital-active;
+    opacity: 0.6;
+    box-shadow: 0 0 20px hsl(var(--orbital-active) / 0.3);
+  }
+  
+  .electron {
+    @apply absolute w-3 h-3 rounded-full bg-electron animate-electron-glow;
+    box-shadow: var(--glow-electron);
+    background: var(--gradient-electron);
+  }
+  
+  .proton {
+    @apply w-4 h-4 rounded-full bg-proton animate-proton-pulse;
+    box-shadow: var(--glow-proton);
+    background: var(--gradient-proton);
+  }
+  
+  .neutron {
+    @apply w-4 h-4 rounded-full bg-neutron;
+    box-shadow: var(--glow-neutron);
+    background: var(--gradient-neutron);
+  }
+  
+  .nucleus {
+    @apply relative flex items-center justify-center;
+    filter: drop-shadow(0 0 15px hsl(var(--nucleus) / 0.5));
+  }
+  
+  .info-card {
+    @apply bg-info-panel border border-info-border rounded-lg p-4;
+    backdrop-filter: blur(10px);
+    transition: var(--transition-glow);
+  }
+  
+  .info-card:hover {
+    @apply border-primary;
+    box-shadow: var(--glow-primary);
+  }
+  
+  .element-button {
+    @apply bg-card border border-border rounded-lg p-3 hover:border-primary transition-all duration-300;
+    backdrop-filter: blur(5px);
+  }
+  
+  .element-button:hover {
+    box-shadow: var(--glow-primary);
+    transform: translateY(-2px);
+  }
+  
+  .element-button.active {
+    @apply border-primary bg-primary/10;
+    box-shadow: var(--glow-primary);
   }
 }
